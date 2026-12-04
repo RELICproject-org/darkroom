@@ -6,3 +6,12 @@ main { max-width: 36rem; margin: 0 auto; padding: 3rem 1rem; }
 .mark { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .2em; font-weight: 700; }
 h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
 .muted { color: var(--muted); font-size: .9rem; }
+.small { font-size: .8rem; word-break: break-word; }
+.summary { font-weight: 700; padding: .8rem 1rem; border-radius: 4px; border: 1px solid #888; }
+.summary.good { border-color: #2e9d5b; color: #2e9d5b; }
+.summary.bad { border-color: #d64545; color: #d64545; }
+.results { list-style: none; padding: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.results li { padding: .4rem 0; border-bottom: 1px solid rgba(128,128,128,.25); }
+.results .fail { color: #d64545; }
+.results .detail { color: var(--muted); }
+a { color: inherit; }
