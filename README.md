@@ -6,7 +6,7 @@
 
 Companion to [RELIC](https://github.com/RELICproject-org/relic). The contract between the two tools is RELIC's [`docs/INTEROP.md`](https://github.com/RELICproject-org/relic/blob/main/docs/INTEROP.md).
 
-> **Status:** Milestone 1 of 9 (server skeleton + network guard). **Not ready for real media.** See [`docs/SAFETY.md`](docs/SAFETY.md): no real field media until the safety gate (including legal review) is complete.
+> **Status:** Milestones 1–2 of 9 (server skeleton + network guard; client encryption engine). **Not ready for real media.** See [`docs/SAFETY.md`](docs/SAFETY.md): no real field media until the safety gate (including legal review) is complete.
 
 ## Read first
 
@@ -34,7 +34,9 @@ It prints the private address to bookmark. **If Tailscale isn't connected, it re
 npm test
 ```
 
-That runs the network guard, server basics, and the "no crypto / no outbound network in the server" guard.
+That runs the network guard, server basics, the encryption engine tests, and the "no crypto / no outbound network in the server" guard.
+
+**On any device (especially the ops phone):** open `http://<vault address>:8787/selftest.html`. It runs the encryption engine there with made-up data and shows PASS/FAIL plus how long unlocking takes. Optional automated version: `node tools/browser-selftest.js` (needs Playwright).
 
 ## Conventions
 
