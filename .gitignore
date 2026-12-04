@@ -1,0 +1,5 @@
+node_modules/
+vault/
+*.relic
+.DS_Store
+.env

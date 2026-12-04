@@ -1,0 +1,8 @@
+:root { --bg: #0e0e0f; --fg: #ececec; --muted: #a6a6a6; }
+@media (prefers-color-scheme: light) { :root { --bg: #fafafa; --fg: #111; --muted: #555; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 36rem; margin: 0 auto; padding: 3rem 1rem; }
+.mark { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .2em; font-weight: 700; }
+h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
+.muted { color: var(--muted); font-size: .9rem; }

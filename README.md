@@ -1,0 +1,41 @@
+# DARKROOM
+
+**A private, end-to-end-encrypted team gallery for field media.** Teammates drop the day's photos and videos from their phones; the whole team browses one shared gallery; operative faces are blurred for good; and selected media is sent to RELIC as photo-with-caption figures for law-enforcement tips.
+
+**The server can never decrypt anything.** All encryption happens in each person's browser; the server stores only ciphertext, and it only listens on the team's private Tailscale network.
+
+Companion to [RELIC](https://github.com/RELICproject-org/relic). The contract between the two tools is RELIC's [`docs/INTEROP.md`](https://github.com/RELICproject-org/relic/blob/main/docs/INTEROP.md).
+
+> **Status:** Milestone 1 of 9 (server skeleton + network guard). **Not ready for real media.** See [`docs/SAFETY.md`](docs/SAFETY.md): no real field media until the safety gate (including legal review) is complete.
+
+## Read first
+
+- [`docs/SAFETY.md`](docs/SAFETY.md): CSAM rules, face policy, captions, the limits of deletion. **Required reading for every teammate.**
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the design (v2.1 = owner's v2 + agreed amendments).
+- [`docs/MILESTONES.md`](docs/MILESTONES.md): the build plan and status.
+
+## Running it (vault host Mac)
+
+Needs Node.js 20+ and Tailscale signed in to the team network.
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+It prints the private address to bookmark. **If Tailscale isn't connected, it refuses to start; that's deliberate.** For development only, `DARKROOM_DEV_LOOPBACK=1 npm start` listens on 127.0.0.1, which no other device can reach.
+
+## Tests
+
+```bash
+npm test
+```
+
+That runs the network guard, server basics, and the "no crypto / no outbound network in the server" guard.
+
+## Conventions
+
+AGPL-3.0. Commits as `relic-maintainer` (pseudonymous; never personal names or emails). No real media, case data or keys in the repository, issues or screenshots.
