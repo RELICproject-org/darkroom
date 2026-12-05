@@ -33,6 +33,7 @@ function buildApp(opts) {
   });
 
   app.get('/api/health', async () => ({ ok: true, service: 'darkroom', version: pkg.version }));
+  if (opts.devices) require('./devices').registerRoutes(app, opts.devices);
 
   app.register(require('@fastify/static'), {
     root: opts.clientDir || CLIENT_DIR,
@@ -46,7 +47,9 @@ function buildApp(opts) {
   app.setNotFoundHandler((req, reply) => { reply.code(404).send({ error: 'not_found' }); });
   app.setErrorHandler((err, req, reply) => {
     // Never echo request contents back; give a status and a generic message.
-    reply.code(err.statusCode && err.statusCode < 500 ? err.statusCode : 500).send({ error: 'request_failed' });
+    const code = err.statusCode && err.statusCode < 500 ? err.statusCode : 500;
+    // Our own validation messages are safe to show; anything else stays generic.
+    reply.code(code).send({ error: err.expose && code < 500 ? err.message : 'request_failed' });
   });
   return app;
 }
