@@ -6,12 +6,13 @@
   "license": "AGPL-3.0-only",
   "type": "commonjs",
   "scripts": {
-    "start": "node server/index.js",
-    "test": "node tests/run.js",
-    "guard": "node tools/server-crypto-guard.js"
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/run.js",
+    "guard": "node tools/server-crypto-guard.js",
+    "device": "node --disable-warning=ExperimentalWarning tools/device.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "dependencies": {
     "fastify": "5.12.8",

@@ -85,6 +85,7 @@ const V6_ONLY = { tailscale0: [{ address: 'fd7a:115c:a1e0:ab12::1', family: 'IPv
   await app.close();
 
   await require('./crypto.test.js')(check, assert);
+  await require('./devices.test.js')(check, assert);
 
   process.stdout.write('\nServer guard\n------------\n');
   await check('The server contains no cryptography and no outbound network code', () => {

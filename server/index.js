@@ -20,7 +20,13 @@ async function main() {
   if (bind.mode === 'dev-loopback') {
     process.stderr.write('WARNING: development mode. Listening on 127.0.0.1 only; other devices cannot reach this.\n');
   }
-  const app = buildApp();
+  const { openDb } = require('./db');
+  const { createDevices } = require('./devices');
+  const devices = createDevices(openDb());
+  if (devices.count() === 0) {
+    process.stderr.write('No devices are registered yet. On this computer, run:  npm run device -- add "Lead laptop" --lead\n');
+  }
+  const app = buildApp({ devices });
   await app.listen({ host: bind.host, port: bind.port });
   const shown = bind.host.includes(':') ? '[' + bind.host + ']' : bind.host;
   process.stdout.write('DARKROOM is running at http://' + shown + ':' + app.server.address().port + '/\n' +
